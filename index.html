@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulsePlay — Dark-Mode Music Streaming</title>
+    <meta
+      name="description"
+      content="Responsive dark-mode music streaming web player with custom HTML5 audio playback, curated playlists, live search, and queue management."
+    />
+    <meta property="og:title" content="PulsePlay — Dark-Mode Music Streaming" />
+    <meta
+      property="og:description"
+      content="Responsive dark-mode music streaming web player with custom HTML5 audio playback, curated playlists, live search, and queue management."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <!-- Left Sidebar (Desktop & Tablet) -->
+      <aside class="sidebar" aria-label="Primary navigation and library">
+        <div class="sidebar-nav-card">
+          <a href="#home" class="brand-lockup" id="brand-home-link">
+            <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#1DB954" />
+              <path
+                d="M6.8 9.7c3.6-1.1 7.6-.9 10.7.7M7.7 12.8c2.9-.8 6.1-.6 8.7.6M8.7 15.7c2.1-.6 4.5-.4 6.5.5"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="brand-name">PulsePlay</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Main sections">
+            <button
+              type="button"
+              class="nav-btn is-active"
+              data-nav="home"
+              aria-current="page"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>Home</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="m16.5 16.5 4.2 4.2"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>Search</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="library">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 5.5A1.5 1.5 0 0 1 5.5 4h2A1.5 1.5 0 0 1 9 5.5v13A1.5 1.5 0 0 1 7.5 20h-2A1.5 1.5 0 0 1 4 18.5v-13Zm6 0A1.5 1.5 0 0 1 11.5 4h2A1.5 1.5 0 0 1 15 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-13Zm6.3-.3 4.4 13.1a1.5 1.5 0 0 1-.95 1.9l-1.9.64a1.5 1.5 0 0 1-1.9-.95L11.55 6.8a1.5 1.5 0 0 1 .95-1.9l1.9-.64a1.5 1.5 0 0 1 1.9.94Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>Your Library</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-library-card">
+          <div class="library-header">
+            <button
+              type="button"
+              class="library-title-btn"
+              data-nav="library"
+              aria-label="Open Your Library"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 5.5A1.5 1.5 0 0 1 5.5 4h2A1.5 1.5 0 0 1 9 5.5v13A1.5 1.5 0 0 1 7.5 20h-2A1.5 1.5 0 0 1 4 18.5v-13Zm6 0A1.5 1.5 0 0 1 11.5 4h2A1.5 1.5 0 0 1 15 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-13Zm6 0 4.5 13.5-2.5.8L13.5 6.3 16 5.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>Your Library</span>
+            </button>
+
+            <button
+              type="button"
+              class="icon-circle-btn"
+              id="sidebar-create-playlist-btn"
+              aria-label="Create playlist"
+              title="Create playlist"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 5v14M5 12h14"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <ul class="sidebar-playlist-list" id="sidebar-playlist-list"></ul>
+        </div>
+      </aside>
+
+      <!-- Main Content Panel -->
+      <main class="main-panel" id="main-panel" tabindex="-1">
+        <header class="topbar" id="topbar">
+          <div class="topbar-nav-group">
+            <button
+              type="button"
+              class="topbar-history-btn"
+              id="history-back-btn"
+              aria-label="Go back"
+              disabled
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M15 18 9 12l6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="topbar-history-btn"
+              id="history-forward-btn"
+              aria-label="Go forward"
+              disabled
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m9 18 6-6-6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="topbar-context-label" id="topbar-context-label">Home</span>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="topbar-cta-btn"
+              id="topbar-create-playlist-btn"
+            >
+              + New Playlist
+            </button>
+          </div>
+        </header>
+
+        <div class="view-container" id="view-container"></div>
+      </main>
+
+      <!-- Optional Queue Drawer (Desktop side panel / Mobile overlay) -->
+      <aside
+        class="queue-panel"
+        id="queue-panel"
+        aria-label="Play queue"
+        hidden
+      >
+        <div class="queue-header">
+          <h2 class="queue-heading">Queue</h2>
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="queue-close-btn"
+            aria-label="Close queue"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18 6 6 18M6 6l12 12"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="queue-body" id="queue-body"></div>
+      </aside>
+
+      <!-- Persistent Bottom Player Bar -->
+      <footer class="player-bar" aria-label="Music playback controls">
+        <audio id="audio-engine" preload="metadata"></audio>
+
+        <!-- Left: Now Playing Info -->
+        <div class="player-track-info">
+          <div class="player-cover-wrap" id="player-cover-wrap">
+            <img
+              id="player-cover"
+              src=""
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="player-meta">
+            <button
+              type="button"
+              class="player-title-btn"
+              id="player-title"
+              title="Open current playlist"
+            >
+              Select a track
+            </button>
+            <div class="player-artist" id="player-artist">PulsePlay Studio</div>
+          </div>
+          <button
+            type="button"
+            class="heart-btn"
+            id="player-like-btn"
+            aria-label="Save to Liked Songs"
+            aria-pressed="false"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                class="heart-path"
+                d="M12 20.5s-7.5-4.7-9.6-9C.6 7.8 3 4.5 6.6 4.5c2 0 3.7 1 5.4 2.8 1.7-1.8 3.4-2.8 5.4-2.8 3.6 0 6 3.3 4.2 7-2.1 4.3-9.6 9-9.6 9Z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Center: Transport Controls + Scrub Bar -->
+        <div class="player-center">
+          <div class="transport-controls">
+            <button
+              type="button"
+              class="control-btn"
+              id="btn-shuffle"
+              aria-label="Toggle shuffle"
+              aria-pressed="false"
+              title="Shuffle"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="control-btn"
+              id="btn-prev"
+              aria-label="Previous track"
+              title="Previous"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 5v14M19 5.5 9 12l10 6.5V5.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="play-pause-btn"
+              id="btn-play-pause"
+              aria-label="Play"
+              title="Play / Pause"
+            >
+              <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />
+              </svg>
+              <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7 5h3.5v14H7V5Zm6.5 0H17v14h-3.5V5Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="control-btn"
+              id="btn-next"
+              aria-label="Next track"
+              title="Next"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18 5v14M5 5.5 15 12 5 18.5V5.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="control-btn repeat-btn"
+              id="btn-repeat"
+              aria-label="Repeat mode: off"
+              data-repeat="off"
+              title="Repeat"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m17 2 4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="repeat-one-badge" aria-hidden="true">1</span>
+            </button>
+          </div>
+
+          <div class="progress-row">
+            <span class="time-label" id="time-elapsed">0:00</span>
+            <div
+              class="scrub-bar"
+              id="progress-track"
+              role="slider"
+              tabindex="0"
+              aria-label="Seek audio position"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="scrub-track-bg">
+                <div class="scrub-track-fill" id="progress-fill"></div>
+                <div class="scrub-thumb" id="progress-thumb"></div>
+              </div>
+            </div>
+            <span class="time-label" id="time-total">0:00</span>
+          </div>
+        </div>
+
+        <!-- Right: Queue & Volume Controls -->
+        <div class="player-utilities">
+          <button
+            type="button"
+            class="control-btn"
+            id="btn-queue"
+            aria-label="Toggle play queue"
+            aria-expanded="false"
+            title="Queue"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 6h16M4 12h12M4 18h8M17 15v6M14 18h6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <div class="volume-control">
+            <button
+              type="button"
+              class="control-btn"
+              id="btn-mute"
+              aria-label="Mute volume"
+              aria-pressed="false"
+              title="Mute / Unmute"
+            >
+              <svg class="icon" id="volume-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M11 5 6 9H2v6h4l5 4V5Z"
+                  fill="currentColor"
+                />
+                <path
+                  class="vol-wave-1"
+                  d="M15.5 8.5a5 5 0 0 1 0 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="vol-wave-2"
+                  d="M18.5 5.5a9 9 0 0 1 0 13"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+
+            <div class="volume-slider-wrap">
+              <input
+                type="range"
+                id="volume-slider"
+                class="volume-slider"
+                min="0"
+                max="100"
+                value="80"
+                aria-label="Volume level"
+              />
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button
+          type="button"
+          class="mobile-nav-btn is-active"
+          data-nav="home"
+          aria-current="page"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="mobile-nav-btn" data-nav="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle
+              cx="11"
+              cy="11"
+              r="7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            />
+            <path
+              d="m16.5 16.5 4.2 4.2"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Search</span>
+        </button>
+
+        <button type="button" class="mobile-nav-btn" data-nav="library">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 5.5A1.5 1.5 0 0 1 5.5 4h2A1.5 1.5 0 0 1 9 5.5v13A1.5 1.5 0 0 1 7.5 20h-2A1.5 1.5 0 0 1 4 18.5v-13Zm6 0A1.5 1.5 0 0 1 11.5 4h2A1.5 1.5 0 0 1 15 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-13Zm6.3-.3 4.4 13.1a1.5 1.5 0 0 1-.95 1.9l-1.9.64a1.5 1.5 0 0 1-1.9-.95L11.55 6.8a1.5 1.5 0 0 1 .95-1.9l1.9-.64a1.5 1.5 0 0 1 1.9.94Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Your Library</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Create Playlist Dialog -->
+    <dialog class="modal-dialog" id="create-playlist-dialog" aria-labelledby="create-dialog-title">
+      <form class="modal-form" id="create-playlist-form" novalidate>
+        <div class="modal-header">
+          <h2 id="create-dialog-title">Create playlist</h2>
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="close-create-dialog"
+            aria-label="Close create playlist dialog"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18 6 6 18M6 6l12 12"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="form-field">
+          <label for="playlist-name-input">Playlist name</label>
+          <input
+            type="text"
+            id="playlist-name-input"
+            name="name"
+            maxlength="48"
+            placeholder="e.g. Late Night Coding"
+            required
+          />
+          <p class="form-error" id="playlist-name-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="playlist-desc-input">Description (optional)</label>
+          <textarea
+            id="playlist-desc-input"
+            name="description"
+            rows="2"
+            maxlength="140"
+            placeholder="Add a short note about the mood or vibe"
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-create-dialog">
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Add To Playlist Dialog -->
+    <dialog class="modal-dialog" id="add-to-playlist-dialog" aria-labelledby="add-dialog-title">
+      <div class="modal-form">
+        <div class="modal-header">
+          <h2 id="add-dialog-title">Add to playlist</h2>
+          <button
+            type="button"
+            class="icon-circle-btn"
+            id="close-add-dialog"
+            aria-label="Close add to playlist dialog"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18 6 6 18M6 6l12 12"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <p class="modal-subtitle" id="add-dialog-track-label"></p>
+        <div class="add-playlist-options" id="add-playlist-options"></div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
